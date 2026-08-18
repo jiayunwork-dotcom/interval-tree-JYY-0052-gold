@@ -64,7 +64,7 @@ func New(intervals []interval.Interval) (*Analyzer, error) {
 			return nil, fmt.Errorf("%w: %v", ErrInvalidInterval, iv)
 		}
 	}
-	return &Analyzer{intervals: intervals}, nil
+	return &Analyzer{intervals: append([]interval.Interval(nil), intervals...)}, nil
 }
 
 // Intervals returns a copy of the underlying interval set.

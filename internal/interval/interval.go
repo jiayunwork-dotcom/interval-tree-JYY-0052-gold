@@ -196,8 +196,9 @@ func (s ByEnd) Sort() { sort.Sort(s) }
 // SortStart returns a new slice containing the intervals sorted by Start
 // then End. The input is not modified.
 func SortStart(in []Interval) []Interval {
-	ByStart(in).Sort()
-	return in
+	out := append([]Interval(nil), in...)
+	ByStart(out).Sort()
+	return out
 }
 
 // Dedupe returns a copy of in with duplicate intervals removed. The order
